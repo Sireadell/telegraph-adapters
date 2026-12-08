@@ -48,6 +48,21 @@ python verify.py --download   # also downloads each registered file and checks i
 
 Every line should start with `ok`.
 
+## Check a win in 2 minutes
+
+You need Python 3 and nothing else. In Windows PowerShell, this checks seat 1112 (vendor verify) against the network and confirms the registered file is the one in this repository. Change the seat folder name to check another.
+
+```powershell
+mkdir check; cd check
+mkdir scorers\VENDOR_VERIFY-1112
+iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/verify.py -OutFile verify.py
+iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/scorers/VENDOR_VERIFY-1112/node-record.json -OutFile scorers\VENDOR_VERIFY-1112
+ode-record.json
+python verify.py --download
+```
+
+Every line should start with `ok`. If one says `changed`, the seat has changed hands since this page was written, and the line shows what the network says now.
+
 ## Run the comparison yourself
 
 The network's test uses 25 to 30 pairs, which is a small sample. So we ran a bigger one: 100 pairs per intent, drawn at random from pairs we set aside before training. These are our own pairs, not the network's hidden test. `compare.py` scores each pair with the base model alone, then again with our adapter added, and counts how often the better answer gets the higher score.
