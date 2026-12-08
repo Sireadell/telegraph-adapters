@@ -56,8 +56,7 @@ You need Python 3 and nothing else. In Windows PowerShell, this checks seat 1112
 mkdir check; cd check
 mkdir scorers\VENDOR_VERIFY-1112
 iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/verify.py -OutFile verify.py
-iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/scorers/VENDOR_VERIFY-1112/node-record.json -OutFile scorers\VENDOR_VERIFY-1112
-ode-record.json
+iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/scorers/VENDOR_VERIFY-1112/node-record.json -OutFile scorers\VENDOR_VERIFY-1112\node-record.json
 python verify.py --download
 ```
 
