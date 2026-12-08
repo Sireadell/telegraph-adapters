@@ -127,7 +127,7 @@ def accuracy(model, tok, rows, label):
 
 
 def main():
-    wanted = sys.argv[1:] or list(ADAPTERS)
+    wanted = sys.argv[1:] or [i for i in ADAPTERS if (HERE / "pairs" / f"{i}.jsonl").exists()]
     for name in ("foundation.onnx", "foundation.onnx.data", "head.safetensors", "tokenizer.json"):
         fetch(f"{RELEASE}/{name}", F / name)
     tok = Tokenizer.from_file(str(F / "tokenizer.json"))

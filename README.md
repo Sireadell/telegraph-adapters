@@ -75,7 +75,7 @@ The network's test uses 25 to 30 pairs, which is a small sample. So we ran a big
 
 Fact check barely moved on our pairs. On the network's test it won 26 of 30 against 23 of 30, but a 3-pair lead on 30 pairs could be luck. Our pairs are also harder: the base model alone gets 57% of them right, against 77% of the network's. They come from LIAR2, MultiFC, FEVER and VitaminC, where both answers often sound believable. Our honest reading is that this adapter helps a little on easy fact-check questions and hardly at all on hard ones.
 
-We have not yet run this 100-pair comparison for code generation, the newest seat. The 100 vendor verify pairs are in `pairs/VENDOR_VERIFY.jsonl`. They come from the GLEIF company registry, which is free to share (CC0). The other three sets come from data whose sharing terms aren't clear to us, so we haven't published them. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
+We have not yet run this 100-pair comparison for code generation, the newest seat. The 100 vendor verify pairs (`pairs/VENDOR_VERIFY.jsonl`, GLEIF, CC0), the 100 news headlines pairs and the 100 fact check pairs are in `pairs/`. The news and fact check sets come from datasets whose sharing terms are mixed, so [pairs/NOTICE.md](pairs/NOTICE.md) lists each source and its terms. We have not published the 100 content moderation pairs: part of that set comes from tweets, and the set contains offensive language. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
 
 To rerun vendor verify, with Python installed:
 
@@ -83,6 +83,8 @@ To rerun vendor verify, with Python installed:
 pip install torch numpy onnx transformers sentencepiece
 python compare.py VENDOR_VERIFY
 ```
+
+The news headlines and fact check sets run the same way: `python compare.py NEWS_HEADLINES FACT_CHECK`. With no name it runs every topic that has a pairs file. The last lines should read `RESULT NEWS_HEADLINES: base alone 53/100, with adapter 92/100` and `RESULT FACT_CHECK: base alone 57/100, with adapter 58/100`.
 
 It downloads the base model from Telegraph's own release (about 1.7 GB) and the adapter from this repository, needs about 8 GB of memory and no key, and took about 5 minutes per intent on the small rented machine we used. The last line should read `RESULT VENDOR_VERIFY: base alone 45/100, with adapter 70/100`.
 
