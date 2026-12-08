@@ -1,0 +1,46 @@
+{
+  "wasm": {
+    "registration_id": 1206,
+    "author_address": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+    "intent_id": "CODE_GENERATION",
+    "wasm_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/df729a4c64b3f70681d5e199b218cd82484cdb0d/adapters/CODE_GENERATION-cg28.safetensors",
+    "wasm_runnable_url": "https://pst-pre-maine-plans.trycloudflare.com/cg28/runnable",
+    "wasm_hash": "fcd9ce7bac16f6a562488664ae437e23c8475517a5587a4081f6aba3423ae7f7",
+    "activation_status": "active",
+    "stage": "canonical",
+    "bond_amount": 0,
+    "is_champion": true,
+    "eval_score": 0.6818182,
+    "eval": {
+      "decision": "first_canonical",
+      "reason": "promoted: first Canonical for CODE_GENERATION at 15 of 22 pairs, beating the foundation (its own score, no adapter) at 12 of 22 (margin 2 pairs, corpus 67cb204f8670)",
+      "corpus_version": "67cb204f867064cfd18b33893f9bcc5695249fa88f4d6ec3b0d4f2cd4f66a588",
+      "sample_root": "1b9de0249b8e2912d4d4a291f1b92289466212dfd268296f13b7301194ef50ae",
+      "seed": {
+        "epoch_id": 139,
+        "block_hash": "45bf744b2a8b21cb6d9de92fa8e77ce4d2b55b2b1337e0c89846b51f6cccd3da",
+        "intent_id": "CODE_GENERATION",
+        "corpus_version": "67cb204f867064cfd18b33893f9bcc5695249fa88f4d6ec3b0d4f2cd4f66a588",
+        "seed": "cdefc9b178dd5dc1b21e143781351d2c10b174c1d3910952e2620b531e12b19e"
+      },
+      "candidate_win_rate": 0.6818181818181818,
+      "candidate_pairs": 22,
+      "opponent": "foundation",
+      "baseline_hash": "f9cc146cdae9f36df1829dddf99752aa044111e36e19bfc1d381d43c754192a8",
+      "incumbent_win_rate": 0.5454545454545454,
+      "incumbent_pairs": 22,
+      "replacement_margin_pairs": 2,
+      "min_win_rate": 0,
+      "child_min_win_rate": 0.6,
+      "rank": 1,
+      "round_candidates": 1,
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "engine_hash": "7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "precision": "wasm-f32",
+      "input_root": "69d3ca9e5abada0afca75d26d4ac845abe7380ffe006fe465720606717a84931"
+    },
+    "registered_at": "2026-12-08T00:08:01Z",
+    "updated_at": "2026-12-08T10:32:10Z"
+  }
+}

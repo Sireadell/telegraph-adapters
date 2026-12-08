@@ -1,6 +1,6 @@
 # Telegraph adapters
 
-LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter that sits on top of one of the network's foundation models and compares two answers to the same prompt, picking the better one. The four champion adapters below use `minicheck-deberta-v3-large-512-with-ref-v1`. Some older files use `modernbert-base-lora16-v1`.
+LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter that sits on top of one of the network's foundation models and compares two answers to the same prompt, picking the better one. The five champion adapters below use `minicheck-deberta-v3-large-512-with-ref-v1`. Some older files use `modernbert-base-lora16-v1`.
 
 This repository holds the adapters we submitted as an Evaluator. The files are public so anyone can download one, check its hash against the registry, and run it.
 
@@ -9,14 +9,14 @@ This repository holds the adapters we submitted as an Evaluator. The files are p
 | Judging point | Where it is shown |
 |---|---|
 | Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
-| Integrity | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the two that failed it, and its limits |
+| Integrity | [How the five champion adapters were built](#how-the-five-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits |
 | Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py` |
 | Coverage | [Champion seats](#champion-seats) and [Seats held earlier](#seats-held-earlier) |
-| Documentation | One page per champion adapter in `scorers/`, plus [How the four champion adapters were built](#how-the-four-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
+| Documentation | One page per champion adapter in `scorers/`, plus [How the five champion adapters were built](#how-the-five-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 
 ## Champion seats
 
-Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Four are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
+Eleven seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Five are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
 
 | Intent | Seat | File | Adapter | Base model |
 |---|---|---|---|---|
@@ -24,19 +24,20 @@ Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/
 | [NEWS_HEADLINES](scorers/NEWS_HEADLINES-1100) | 1100 | `NEWS_HEADLINES-nh13` | 21 of 25 | 15 of 25 |
 | [VENDOR_VERIFY](scorers/VENDOR_VERIFY-1112) | 1112 | `VENDOR_VERIFY-vv13` | 17 of 30 | 15 of 30 |
 | [FACT_CHECK](scorers/FACT_CHECK-1114) | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
+| [CODE_GENERATION](scorers/CODE_GENERATION-1206) | 1206 | `CODE_GENERATION-cg28` | 15 of 22 | 12 of 22 |
 
 The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
 
 ## Check a win yourself
 
-Each of these scorers gets one question and two answers and picks the better answer. To see the network's own result for the four adapter seats, paste this into Windows PowerShell. You don't need a key or an account.
+Each of these scorers gets one question and two answers and picks the better answer. To see the network's own result for the five adapter seats, paste this into Windows PowerShell. You don't need a key or an account.
 
 ```powershell
 $b = Invoke-RestMethod https://devnode.telegraphprotocol.com/api/wasm
-foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK') { $c = $b.intents.$n.entries | Where-Object is_champion | Select-Object -First 1; "$($c.registration_id) $n $($c.eval.reason)" }
+foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK','CODE_GENERATION') { $c = $b.intents.$n.entries | Where-Object is_champion | Select-Object -First 1; "$($c.registration_id) $n $($c.eval.reason)" }
 ```
 
-On 8 December 2026 it printed seats 1039, 1100, 1112 and 1114, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
+On 8 December 2026 it printed seats 1039, 1100, 1112, 1114 and 1206, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
 
 Or, with Python 3 and nothing else installed:
 
@@ -60,7 +61,7 @@ The network's test uses 25 to 30 pairs, which is a small sample. So we ran a big
 
 Fact check barely moved on our pairs. On the network's test it won 26 of 30 against 23 of 30, but a 3-pair lead on 30 pairs could be luck. Our pairs are also harder: the base model alone gets 57% of them right, against 77% of the network's. They come from LIAR2, MultiFC, FEVER and VitaminC, where both answers often sound believable. Our honest reading is that this adapter helps a little on easy fact-check questions and hardly at all on hard ones.
 
-The 100 vendor verify pairs are in `pairs/VENDOR_VERIFY.jsonl`. They come from the GLEIF company registry, which is free to share (CC0). The other three sets come from data whose sharing terms aren't clear to us, so we haven't published them. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
+We have not yet run this 100-pair comparison for code generation, the newest seat. The 100 vendor verify pairs are in `pairs/VENDOR_VERIFY.jsonl`. They come from the GLEIF company registry, which is free to share (CC0). The other three sets come from data whose sharing terms aren't clear to us, so we haven't published them. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
 
 To rerun vendor verify, with Python installed:
 
@@ -71,9 +72,9 @@ python compare.py VENDOR_VERIFY
 
 It downloads the base model from Telegraph's own release (about 1.7 GB) and the adapter from this repository, needs about 8 GB of memory and no key, and took about 5 minutes per intent on the small rented machine we used. The last line should read `RESULT VENDOR_VERIFY: base alone 45/100, with adapter 70/100`.
 
-## How the four champion adapters were built
+## How the five champion adapters were built
 
-Each one learned from 3,000 pairs, a right answer next to a wrong one, built from public data. 300 more were set aside before training. No source record appears in both piles, though some news headline questions are worded the same in both.
+Each one learned from 3,000 pairs (3,500 for code generation), a right answer next to a wrong one, built from public data. 300 more were set aside before training. No source record appears in both piles, though some news headline questions are worded the same in both.
 
 | Adapter | Public data used | Guessing from wording alone, on the set-aside pairs |
 |---|---|---|
@@ -81,6 +82,7 @@ Each one learned from 3,000 pairs, a right answer next to a wrong one, built fro
 | FACT_CHECK | LIAR2, MultiFC, FEVER and VitaminC | 48 to 49% |
 | VENDOR_VERIFY | GLEIF company registry records (CC0) | 59% |
 | CONTENT_MODERATION | Civil Comments (Jigsaw), TweetEval and Davidson hate speech | 53.6% (training kit's check) |
+| CODE_GENERATION | Programming tasks in the style of MBPP and HumanEval, plus JavaScript and SQL tasks | 55.0% (training kit's check) |
 
 The last column is a cheating check. A simple program that only counts words in the answer tries to spot the right one. A result near 50% is a coin toss, which means the wording of an answer alone gives little away. Vendor verify sits a little above that.
 
