@@ -1,8 +1,18 @@
 # Telegraph adapters
 
-LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter (about 6.8 MB) that sits on top of the network's `modernbert-base-lora16-v1` foundation model and compares two answers to the same prompt, picking the better one.
+LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter that sits on top of one of the network's foundation models and compares two answers to the same prompt, picking the better one. The four champion adapters below use `minicheck-deberta-v3-large-512-with-ref-v1`. Some older files use `modernbert-base-lora16-v1`.
 
 This repository holds the adapters we submitted as an Evaluator. The files are public so anyone can download one, check its hash against the registry, and run it.
+
+## Where to find each judging point
+
+| Judging point | Where it is shown |
+|---|---|
+| Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
+| Integrity | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built): set-aside pairs and the wording-only cheating check |
+| Reproducibility | [Check a win yourself](#check-a-win-yourself) (one PowerShell command, no key) and `compare.py` |
+| Coverage | [Champion seats](#champion-seats) and [Seats held earlier](#seats-held-earlier) |
+| Documentation | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 
 ## Champion seats
 
@@ -27,6 +37,30 @@ foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK
 ```
 
 On 8 December 2026 it printed seats 1039, 1100, 1112 and 1114, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
+
+## Run the comparison yourself
+
+The network's test uses 25 to 30 pairs, which is a small sample. So we ran a bigger one: 100 pairs per intent, drawn at random from pairs we set aside before training. These are our own pairs, not the network's hidden test. `compare.py` scores each pair with the base model alone, then again with our adapter added, and counts how often the better answer gets the higher score.
+
+| Intent | Base model alone | With our adapter |
+|---|---|---|
+| NEWS_HEADLINES | 53 of 100 | 92 of 100 |
+| CONTENT_MODERATION | 55 of 100 | 73 of 100 |
+| VENDOR_VERIFY | 45 of 100 | 70 of 100 |
+| FACT_CHECK | 57 of 100 | 58 of 100 |
+
+Fact check barely moved on our pairs. On the network's test it won 26 of 30 against 23 of 30, but a 3-pair lead on 30 pairs could be luck. Our pairs are also harder: the base model alone gets 57% of them right, against 77% of the network's. They come from LIAR2, MultiFC, FEVER and VitaminC, where both answers often sound believable. Our honest reading is that this adapter helps a little on easy fact-check questions and hardly at all on hard ones.
+
+The 100 vendor verify pairs are in `pairs/VENDOR_VERIFY.jsonl`. They come from the GLEIF company registry, which is free to share (CC0). The other three sets come from data whose sharing terms aren't clear to us, so we haven't published them. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
+
+To rerun vendor verify, with Python installed:
+
+```powershell
+pip install torch numpy onnx transformers sentencepiece
+python compare.py VENDOR_VERIFY
+```
+
+It downloads the base model from Telegraph's own release (about 1.7 GB) and the adapter from this repository, needs about 8 GB of memory and no key, and took about 5 minutes per intent on the small rented machine we used. The last line should read `RESULT VENDOR_VERIFY: base alone 45/100, with adapter 70/100`.
 
 ## How the four champion adapters were built
 
@@ -64,7 +98,7 @@ These adapters also won their seat on the network's test and no longer hold it. 
 | Item | Detail |
 |---|---|
 | `adapters/` | 262 adapter files across 92 intents |
-| File name | `<INTENT>-<first 8 hex characters of the file hash>.safetensors` |
+| File name | `<INTENT>-<first 8 hex characters of the file hash>.safetensors`, or a short build name such as `VENDOR_VERIFY-vv13` |
 | Intents covered | The intent is the first part of each file name |
 
 Several intents have more than one file. Later files are retrains; the registry decides which one is live.
