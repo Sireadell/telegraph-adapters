@@ -1,0 +1,29 @@
+{
+  "wasm": {
+    "registration_id": 148,
+    "author_address": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+    "intent_id": "FX_NOW",
+    "wasm_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/FX_NOW_CAD_r15.wasm",
+    "wasm_runnable_url": "https://tg-scorer-api.vercel.app/runnable/FX_NOW",
+    "wasm_hash": "0f5fb3b1647aa434d3900487c4cc8af1a5153a43a053e6dc4e8ecc869d65eef8",
+    "activation_status": "active",
+    "stage": "canonical",
+    "bond_amount": 0,
+    "is_champion": true,
+    "eval_score": 1,
+    "eval": {
+      "gate": "comparator",
+      "cases": 1262,
+      "mismatches": 0,
+      "margin_bps": 10,
+      "max_deviation_bps": 0,
+      "deterministic": true,
+      "intent_spec": {
+        "code": 2,
+        "tolerance": 50
+      }
+    },
+    "registered_at": "2026-11-19T20:17:36Z",
+    "updated_at": "2026-11-19T22:10:52Z"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "wasm": {
+    "registration_id": 150,
+    "author_address": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+    "intent_id": "WEATHER_CHECK",
+    "wasm_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/WEATHER_CHECK_TEMPERATURE_r15.wasm",
+    "wasm_runnable_url": "https://tg-scorer-api.vercel.app/runnable/WEATHER_CHECK",
+    "wasm_hash": "55d85f29edc0636bb4d107e8904243cf6478fb0a6f2da5cdd82b808c442c996b",
+    "activation_status": "active",
+    "stage": "canonical",
+    "bond_amount": 0,
+    "is_champion": true,
+    "eval_score": 1,
+    "eval": {
+      "gate": "comparator",
+      "cases": 1120,
+      "mismatches": 0,
+      "margin_bps": 10,
+      "max_deviation_bps": 0,
+      "deterministic": true,
+      "intent_spec": {
+        "code": 0,
+        "tolerance": 0
+      }
+    },
+    "registered_at": "2026-11-19T20:17:36Z",
+    "updated_at": "2026-11-19T22:10:54Z"
+  }
+}

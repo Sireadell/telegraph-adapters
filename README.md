@@ -9,14 +9,14 @@ This repository holds the adapters we submitted as an Evaluator. The files are p
 | Judging point | Where it is shown |
 |---|---|
 | Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
-| Integrity | [How the five champion adapters were built](#how-the-five-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits |
+| Integrity | [How the five champion adapters were built](#how-the-five-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits. [INTEGRITY.md](INTEGRITY.md) checks that nothing we uploaded to the network was used in training |
 | Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py` |
-| Coverage | [Champion seats](#champion-seats) and [Seats held earlier](#seats-held-earlier) |
-| Documentation | One page per champion adapter in `scorers/`, plus [How the five champion adapters were built](#how-the-five-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
+| Coverage | [Champion seats](#champion-seats), [MISSIONS.md](MISSIONS.md) (which of the 15 missions name each seat) and [Seats held earlier](#seats-held-earlier) |
+| Documentation | [GUIDE.md](GUIDE.md) (how the adapters are made, and what went wrong), one page per seat in `scorers/`, plus [How the five champion adapters were built](#how-the-five-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 
 ## Champion seats
 
-Eleven seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Five are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
+Eleven seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Five are adapters from this repository. The other six are number checkers; their pages are in `scorers/` too. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
 
 | Intent | Seat | File | Adapter | Base model |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Eleven seats on the [public evaluator board](https://devnode.telegraphprotocol.c
 | [FACT_CHECK](scorers/FACT_CHECK-1114) | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
 | [CODE_GENERATION](scorers/CODE_GENERATION-1206) | 1206 | `CODE_GENERATION-cg28` | 15 of 22 | 12 of 22 |
 
-The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
+The other six are number checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer), each with its own page: [SSL_VERIFICATION](scorers/SSL_VERIFICATION-145) (145), [CRYPTO_PRICE](scorers/CRYPTO_PRICE-146) (146), [CURRENCY_EXCHANGE](scorers/CURRENCY_EXCHANGE-147) (147), [FX_NOW](scorers/FX_NOW-148) (148), [STOCK_PRICE](scorers/STOCK_PRICE-149) (149) and [WEATHER_CHECK](scorers/WEATHER_CHECK-150) (150). Each shows a score of 1.0 on the board. That score means it follows the network's scoring rule exactly: each page shows near-miss answers going through the real file, and only the right number gets full credit.
 
 ## Check a win yourself
 

@@ -1,0 +1,29 @@
+{
+  "wasm": {
+    "registration_id": 145,
+    "author_address": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+    "intent_id": "SSL_VERIFICATION",
+    "wasm_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/SSL_VERIFICATION_CERT_r15.wasm",
+    "wasm_runnable_url": "https://tg-scorer-api.vercel.app/runnable/SSL_VERIFICATION",
+    "wasm_hash": "a3ee866d2b2eec17ca7b2c6f75a58472353b26524dc104894112fcfd1e373563",
+    "activation_status": "active",
+    "stage": "canonical",
+    "bond_amount": 0,
+    "is_champion": true,
+    "eval_score": 1,
+    "eval": {
+      "gate": "comparator",
+      "cases": 1120,
+      "mismatches": 0,
+      "margin_bps": 10,
+      "max_deviation_bps": 0,
+      "deterministic": true,
+      "intent_spec": {
+        "code": 0,
+        "tolerance": 0
+      }
+    },
+    "registered_at": "2026-11-19T20:11:12Z",
+    "updated_at": "2026-11-19T22:10:50Z"
+  }
+}

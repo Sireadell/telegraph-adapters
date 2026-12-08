@@ -71,7 +71,8 @@ def main():
         same = all(live[k] == saved[k] for k in ("intent_id", "wasm_url", "wasm_hash", "stage", "is_champion"))
         word = "ok" if same else "changed"
         print(f"{word} {rid} {live['intent_id']}: stage {live['stage']}, champion {live['is_champion']}")
-        print(f"   node says: {live['eval']['reason']}")
+        ev = live.get("eval") or {}
+        print("   node says: " + (ev.get("reason") or f"gate {ev.get('gate')}, {ev.get('cases')} cases, {ev.get('mismatches')} mismatches"))
         if download:
             digest = "0x" + keccak256(get(live["wasm_url"]))
             word = "ok" if digest == "0x" + live["wasm_hash"].removeprefix("0x") else "changed"
