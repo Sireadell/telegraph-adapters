@@ -1,16 +1,29 @@
-﻿# Telegraph adapters
+# Telegraph adapters
 
 LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter (about 6.8 MB) that sits on top of the network's `modernbert-base-lora16-v1` foundation model and compares two answers to the same prompt, picking the better one.
 
 This repository holds the adapters we submitted as an Evaluator. The files are public so anyone can download one, check its hash against the registry, and run it.
 
+## Champion seats
+
+Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Four are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter.
+
+| Intent | Seat | File | Adapter | Base model |
+|---|---|---|---|---|
+| CONTENT_MODERATION | 1039 | `CONTENT_MODERATION-cm12` | 24 of 27 | 22 of 27 |
+| NEWS_HEADLINES | 1100 | `NEWS_HEADLINES-nh13` | 21 of 25 | 15 of 25 |
+| VENDOR_VERIFY | 1112 | `VENDOR_VERIFY-vv13` | 17 of 30 | 15 of 30 |
+| FACT_CHECK | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
+
+The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
+
 ## What is here
 
 | Item | Detail |
 |---|---|
-| `adapters/` | 49 adapter files across 15 intents |
+| `adapters/` | 262 adapter files across 92 intents |
 | File name | `<INTENT>-<first 8 hex characters of the file hash>.safetensors` |
-| Intents covered | CODE_REVIEW, CODE_PATCH_VERIFY, CONTRACT_OBLIGATION_AUDIT, CUSTOMER_TICKET_RESOLUTION, EMAIL_SECURITY, LLM_OUTPUT_EVALUATION, OPTIMAL_EXECUTION_ROUTE, PRODUCT_AUTHENTICITY, SANCTIONS_SCREENING_MATCH, SECURITY_REVIEW, SENTIMENT_ANALYSIS, THREAT_INTELLIGENCE, VENDOR_VERIFY, WASH_TRADING_DETECTION, WEATHER_FORECAST_VERIFY |
+| Intents covered | The intent is the first part of each file name |
 
 Several intents have more than one file. Later files are retrains; the registry decides which one is live.
 
