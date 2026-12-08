@@ -28,6 +28,19 @@ foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK
 
 On 8 December 2026 it printed seats 1039, 1100, 1112 and 1114, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
 
+## How the four champion adapters were built
+
+Each one learned from 3,000 pairs (1,500 for content moderation), a right answer next to a wrong one, built from public data. Some pairs were set aside before training. For news headlines, fact check and vendor verify, no source record appears in both piles, though some news headline questions are worded the same in both.
+
+| Adapter | Public data used | Guessing from wording alone, on the set-aside pairs |
+|---|---|---|
+| NEWS_HEADLINES | News Category (HuffPost) and AG News | 51 to 53% |
+| FACT_CHECK | LIAR2, MultiFC, FEVER and VitaminC | 48 to 49% |
+| VENDOR_VERIFY | GLEIF company registry records (CC0) | 59% |
+| CONTENT_MODERATION | Civil Comments (Jigsaw), TweetEval and Davidson hate speech | not measured |
+
+The last column is a cheating check. A simple program that only counts words in the answer tries to spot the right one. A result near 50% is a coin toss, which means the wording of an answer alone gives little away. Vendor verify sits a little above that.
+
 ## Seats held earlier
 
 These adapters also won their seat on the network's test and no longer hold it. The board keeps the record of each win.
