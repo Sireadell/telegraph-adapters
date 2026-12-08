@@ -17,6 +17,17 @@ Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/
 
 The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
 
+## Check a win yourself
+
+Each of these scorers gets one question and two answers and picks the better answer. To see the network's own result for the four adapter seats, paste this into Windows PowerShell. You don't need a key or an account.
+
+```powershell
+$b = Invoke-RestMethod https://devnode.telegraphprotocol.com/api/wasm
+foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK') { $c = $b.intents.$n.entries | Where-Object is_champion | Select-Object -First 1; "$($c.registration_id) $n $($c.eval.reason)" }
+```
+
+On 8 December 2026 it printed seats 1039, 1100, 1112 and 1114, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
+
 ## Seats held earlier
 
 These adapters also won their seat on the network's test and no longer hold it. The board keeps the record of each win.
