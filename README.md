@@ -9,21 +9,21 @@ This repository holds the adapters we submitted as an Evaluator. The files are p
 | Judging point | Where it is shown |
 |---|---|
 | Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
-| Integrity | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built): set-aside pairs and the wording-only cheating check |
-| Reproducibility | [Check a win yourself](#check-a-win-yourself) (one PowerShell command, no key) and `compare.py` |
+| Integrity | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the two that failed it, and its limits |
+| Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py` |
 | Coverage | [Champion seats](#champion-seats) and [Seats held earlier](#seats-held-earlier) |
-| Documentation | [How the four champion adapters were built](#how-the-four-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
+| Documentation | One page per champion adapter in `scorers/`, plus [How the four champion adapters were built](#how-the-four-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 
 ## Champion seats
 
-Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Four are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter.
+Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Four are adapters from this repository. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
 
 | Intent | Seat | File | Adapter | Base model |
 |---|---|---|---|---|
-| CONTENT_MODERATION | 1039 | `CONTENT_MODERATION-cm12` | 24 of 27 | 22 of 27 |
-| NEWS_HEADLINES | 1100 | `NEWS_HEADLINES-nh13` | 21 of 25 | 15 of 25 |
-| VENDOR_VERIFY | 1112 | `VENDOR_VERIFY-vv13` | 17 of 30 | 15 of 30 |
-| FACT_CHECK | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
+| [CONTENT_MODERATION](scorers/CONTENT_MODERATION-1039) | 1039 | `CONTENT_MODERATION-cm12` | 24 of 27 | 22 of 27 |
+| [NEWS_HEADLINES](scorers/NEWS_HEADLINES-1100) | 1100 | `NEWS_HEADLINES-nh13` | 21 of 25 | 15 of 25 |
+| [VENDOR_VERIFY](scorers/VENDOR_VERIFY-1112) | 1112 | `VENDOR_VERIFY-vv13` | 17 of 30 | 15 of 30 |
+| [FACT_CHECK](scorers/FACT_CHECK-1114) | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
 
 The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
 
@@ -37,6 +37,15 @@ foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK
 ```
 
 On 8 December 2026 it printed seats 1039, 1100, 1112 and 1114, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
+
+Or, with Python 3 and nothing else installed:
+
+```powershell
+python verify.py              # rereads every seat in scorers/ from the network
+python verify.py --download   # also downloads each registered file and checks its keccak256
+```
+
+Every line should start with `ok`.
 
 ## Run the comparison yourself
 
@@ -64,14 +73,14 @@ It downloads the base model from Telegraph's own release (about 1.7 GB) and the 
 
 ## How the four champion adapters were built
 
-Each one learned from 3,000 pairs (1,500 for content moderation), a right answer next to a wrong one, built from public data. Some pairs were set aside before training. For news headlines, fact check and vendor verify, no source record appears in both piles, though some news headline questions are worded the same in both.
+Each one learned from 3,000 pairs, a right answer next to a wrong one, built from public data. 300 more were set aside before training. No source record appears in both piles, though some news headline questions are worded the same in both.
 
 | Adapter | Public data used | Guessing from wording alone, on the set-aside pairs |
 |---|---|---|
 | NEWS_HEADLINES | News Category (HuffPost) and AG News | 51 to 53% |
 | FACT_CHECK | LIAR2, MultiFC, FEVER and VitaminC | 48 to 49% |
 | VENDOR_VERIFY | GLEIF company registry records (CC0) | 59% |
-| CONTENT_MODERATION | Civil Comments (Jigsaw), TweetEval and Davidson hate speech | not measured |
+| CONTENT_MODERATION | Civil Comments (Jigsaw), TweetEval and Davidson hate speech | 53.6% (training kit's check) |
 
 The last column is a cheating check. A simple program that only counts words in the answer tries to spot the right one. A result near 50% is a coin toss, which means the wording of an answer alone gives little away. Vendor verify sits a little above that.
 
