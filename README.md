@@ -17,6 +17,24 @@ Ten seats on the [public evaluator board](https://devnode.telegraphprotocol.com/
 
 The other six are checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer): SSL_VERIFICATION (145), CRYPTO_PRICE (146), CURRENCY_EXCHANGE (147), FX_NOW (148), STOCK_PRICE (149) and WEATHER_CHECK (150). Each shows a score of 1.0 on the board.
 
+## Seats held earlier
+
+These adapters also won their seat on the network's test and no longer hold it. The board keeps the record of each win.
+
+| Intent | Seat | Result when it won |
+|---|---|---|
+| CUSTOMER_TICKET_RESOLUTION | 130 | 100% of 30 pairs, ahead of the previous holder at 96.67% |
+| CUSTOMER_TICKET_RESOLUTION | 321 | 96.67% of 30 pairs |
+| URL_SCAN | 353 | 96.30% of 27 pairs |
+| PRODUCT_AUTHENTICITY | 167 | 90% of 30 pairs |
+| PRODUCT_AUTHENTICITY | 351 | 90% of 30 pairs |
+| SOCIAL_BOT_DETECTION | 801 | 87.50% of 24 pairs |
+| SOCIAL_BOT_DETECTION | 873 | 16 of 24, base model 10 of 24 |
+| CONTRACT_OBLIGATION_AUDIT | 349 | 86.21% of 29 pairs |
+| LANGUAGE_TRANSLATION | 405 | 77.78% of 27 pairs, ahead of the previous holder at 70.37% |
+| STORM_ALERT | 607 | 76.67% of 30 pairs, ahead of the previous holder at 63.33% |
+| GRAMMAR_SPELL_CHECK | 787 | 75% of 16 pairs |
+
 ## What is here
 
 | Item | Detail |
