@@ -1,0 +1,472 @@
+{
+ "read_at_utc": "2026-12-08T12:11Z",
+ "source": "https://devnode.telegraphprotocol.com/api/wasm",
+ "intents_on_board": 107,
+ "canonical_scorers": 51,
+ "canonical_per_wallet": {
+  "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287": 39,
+  "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53": 11,
+  "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e": 1
+ },
+ "scorers": [
+  {
+   "intent": "ACADEMIC_SEARCH",
+   "registration_id": 1197,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.85714287,
+   "reason": "promoted: first Canonical for ACADEMIC_SEARCH at 24 of 28 pairs, beating the foundation (its own score, no adapter) at 21 of 28 (margin 2 pairs, corpus 6c333f867e9b)",
+   "wasm_hash": "18d007b2d7d34270e17d9794a4aba926a310edd0f17cfa6f02dcb78abf657596"
+  },
+  {
+   "intent": "API_HEALTH_CHECK",
+   "registration_id": 885,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9,
+   "reason": "promoted: first Canonical for API_HEALTH_CHECK at 27 of 30 pairs, beating the foundation (its own score, no adapter) at 24 of 30 (margin 2 pairs, corpus c2489e4bcac4)",
+   "wasm_hash": "06ab6b758a2ee951fbe2989710557675e96631338a33b0625b3465b913f0da7c"
+  },
+  {
+   "intent": "CODE_GENERATION",
+   "registration_id": 1206,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 0.6818182,
+   "reason": "promoted: first Canonical for CODE_GENERATION at 15 of 22 pairs, beating the foundation (its own score, no adapter) at 12 of 22 (margin 2 pairs, corpus 67cb204f8670)",
+   "wasm_hash": "fcd9ce7bac16f6a562488664ae437e23c8475517a5587a4081f6aba3423ae7f7"
+  },
+  {
+   "intent": "CONTENT_EXTRACTION",
+   "registration_id": 889,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "promoted: first Canonical for CONTENT_EXTRACTION at 22 of 22 pairs, beating the foundation (its own score, no adapter) at 18 of 22 (margin 2 pairs, corpus 3692ee837381)",
+   "wasm_hash": "f6c695615ac40bd9669e19caf2f7a3f0ce76ce170e38b9bd7f2b1cd2550a9891"
+  },
+  {
+   "intent": "CONTENT_MODERATION",
+   "registration_id": 1039,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 0.8888889,
+   "reason": "promoted: first Canonical for CONTENT_MODERATION at 24 of 27 pairs, beating the foundation (its own score, no adapter) at 22 of 27 (margin 2 pairs, corpus 2d1b61162b03)",
+   "wasm_hash": "bc0ac895a453047e3df9dd4d49f33d82d0f25da761c30756039d84f237cb74f3"
+  },
+  {
+   "intent": "CROSS_CHAIN_STATE_VERIFY",
+   "registration_id": 1022,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9166667,
+   "reason": "promoted: first Canonical for CROSS_CHAIN_STATE_VERIFY at 11 of 12 pairs, beating the foundation (its own score, no adapter) at 7 of 12 (margin 2 pairs, corpus 17e143f61418)",
+   "wasm_hash": "28f105b2bc71c09c17b97ddc0ec915cbbbe1f09028a60bb0acc6e2f30e5f5210"
+  },
+  {
+   "intent": "CRYPTO_PRICE",
+   "registration_id": 146,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1120 cases, 0 mismatches",
+   "wasm_hash": "1c30329e83bad549e4155262b44239d6fe01782cf12d5ac6c026c7c0ceeb7da9"
+  },
+  {
+   "intent": "CRYPTO_YIELD_RATE",
+   "registration_id": 1041,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8666667,
+   "reason": "promoted: first Canonical for CRYPTO_YIELD_RATE at 26 of 30 pairs, beating the foundation (its own score, no adapter) at 15 of 30 (margin 2 pairs, corpus f130d9863d7b)",
+   "wasm_hash": "df73399950e84fbb8d8d0cd6eaf42d8a11c2009cfae62a91f9e301525c3f4023"
+  },
+  {
+   "intent": "CURRENCY_EXCHANGE",
+   "registration_id": 147,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1120 cases, 0 mismatches",
+   "wasm_hash": "fff551eb4299d108d75c978c4c781867421ed0f4c0721412f216ff0d73e75734"
+  },
+  {
+   "intent": "DNS_RECORD_LOOKUP",
+   "registration_id": 1023,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.7916667,
+   "reason": "promoted: first Canonical for DNS_RECORD_LOOKUP at 19 of 24 pairs, beating the foundation (its own score, no adapter) at 14 of 24 (margin 2 pairs, corpus c4f19b50bb2d)",
+   "wasm_hash": "5d7ef95964de80562378e7a2ff442c44e1885a4d002495397b7836e5bf7e41b7"
+  },
+  {
+   "intent": "EMAIL_SECURITY",
+   "registration_id": 947,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.85714287,
+   "reason": "promoted: first Canonical for EMAIL_SECURITY at 24 of 28 pairs, beating the foundation (its own score, no adapter) at 22 of 28 (margin 2 pairs, corpus 16cba76579ba)",
+   "wasm_hash": "2b87ce882cfd20caceaf0749a1e8013d29dc6ad913cb33ca20b9db9cbd7faaf5"
+  },
+  {
+   "intent": "FACT_CHECK",
+   "registration_id": 1114,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 0.8666667,
+   "reason": "promoted: first Canonical for FACT_CHECK at 26 of 30 pairs, beating the foundation (its own score, no adapter) at 23 of 30 (margin 2 pairs, corpus 7f02a65c7c0a)",
+   "wasm_hash": "b095d4a69c17bb26d0db8028bfc5aea5000169c8706241cd5636d377116c3ffe"
+  },
+  {
+   "intent": "FRAUD_RISK",
+   "registration_id": 1062,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.875,
+   "reason": "promoted: first Canonical for FRAUD_RISK at 21 of 24 pairs, beating the foundation (its own score, no adapter) at 16 of 24 (margin 2 pairs, corpus e4644f30d740)",
+   "wasm_hash": "194b3a048fb4900cd562f8e4289d8d4f7cb9f74fa86420ecc52ed74314207b4c"
+  },
+  {
+   "intent": "FX_NOW",
+   "registration_id": 148,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1262 cases, 0 mismatches",
+   "wasm_hash": "0f5fb3b1647aa434d3900487c4cc8af1a5153a43a053e6dc4e8ecc869d65eef8"
+  },
+  {
+   "intent": "GAME_RESULT",
+   "registration_id": 1200,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.76666665,
+   "reason": "promoted: first Canonical for GAME_RESULT at 23 of 30 pairs, beating the foundation (its own score, no adapter) at 18 of 30 (margin 2 pairs, corpus a9295f566c5a)",
+   "wasm_hash": "f0c526accc0acff058df7eee235dec2e3b275b5d73909a2e54cd74b674366e89"
+  },
+  {
+   "intent": "GRAMMAR_SPELL_CHECK",
+   "registration_id": 1109,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.625,
+   "reason": "promoted: first Canonical for GRAMMAR_SPELL_CHECK at 10 of 16 pairs, beating the foundation (its own score, no adapter) at 8 of 16 (margin 2 pairs, corpus c4871a38463c)",
+   "wasm_hash": "9cf364502892a7a2992c4ad0d71426043d559523b41ac2b97aa9464a26c5dec5"
+  },
+  {
+   "intent": "GRID_POWER_PRICE",
+   "registration_id": 901,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8695652,
+   "reason": "promoted: first Canonical for GRID_POWER_PRICE at 20 of 23 pairs, beating the foundation (its own score, no adapter) at 17 of 23 (margin 2 pairs, corpus d3c035bfd379)",
+   "wasm_hash": "2453a7dcf463071f519af33dbd0f327da957646af3eeeadd7322028ef33aa807"
+  },
+  {
+   "intent": "IMAGE_CAPTIONING",
+   "registration_id": 1071,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.7083333,
+   "reason": "promoted: first Canonical for IMAGE_CAPTIONING at 17 of 24 pairs, beating the foundation (its own score, no adapter) at 15 of 24 (margin 2 pairs, corpus 2c207d8ce2ba)",
+   "wasm_hash": "191f7570658e78be68086708e6655cf67def9bdd8460d9192717f4cdc885a164"
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY",
+   "registration_id": 948,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.76666665,
+   "reason": "promoted: first Canonical for LIQUIDITY_DEPTH_VERIFY at 23 of 30 pairs, beating the foundation (its own score, no adapter) at 21 of 30 (margin 2 pairs, corpus 8c2f5e30b62b)",
+   "wasm_hash": "d97e47d035cac37e66be5824c2ba7cb0d6d015d774582f9b73c30b56c14d62c7"
+  },
+  {
+   "intent": "LLM_OUTPUT_EVALUATION",
+   "registration_id": 951,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9285714,
+   "reason": "promoted: first Canonical for LLM_OUTPUT_EVALUATION at 26 of 28 pairs, beating the foundation (its own score, no adapter) at 15 of 28 (margin 2 pairs, corpus 141a62f082b3)",
+   "wasm_hash": "0415bd074ec74d142da8122bf44db76eb725fcdd575132daccb36f1b5aac2a49"
+  },
+  {
+   "intent": "LOAN_INTEREST_RATE_QUOTE",
+   "registration_id": 1044,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.75,
+   "reason": "promoted: first Canonical for LOAN_INTEREST_RATE_QUOTE at 18 of 24 pairs, beating the foundation (its own score, no adapter) at 14 of 24 (margin 2 pairs, corpus cccfa87b3eb8)",
+   "wasm_hash": "5711abceb6a6ae6bf121e2174a411bc041e376340a756020cb425b6b31de8e45"
+  },
+  {
+   "intent": "MALWARE_DETECTION",
+   "registration_id": 1204,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.95652175,
+   "reason": "promoted: first Canonical for MALWARE_DETECTION at 22 of 23 pairs, beating the foundation (its own score, no adapter) at 20 of 23 (margin 2 pairs, corpus f4ee0ae8629b)",
+   "wasm_hash": "67f51049fd6e4a5229f9a048cd3866607546a806b1897495c4a86ac44d6ccd85"
+  },
+  {
+   "intent": "MINING_HASHPRICE_VERIFY",
+   "registration_id": 1020,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.6666667,
+   "reason": "promoted: first Canonical for MINING_HASHPRICE_VERIFY at 20 of 30 pairs, beating the foundation (its own score, no adapter) at 18 of 30 (margin 2 pairs, corpus fb46f7b56028)",
+   "wasm_hash": "257e00644d86b555c8d29a5336d984b8460b68cee9114410f86548138cbe2e21"
+  },
+  {
+   "intent": "NEWS_HEADLINES",
+   "registration_id": 1100,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 0.84,
+   "reason": "promoted: first Canonical for NEWS_HEADLINES at 21 of 25 pairs, beating the foundation (its own score, no adapter) at 15 of 25 (margin 2 pairs, corpus 55606b6355d8)",
+   "wasm_hash": "508ee9b93ef71dcf5f8bec77df77f75c28bde5746d0b3e293767f91cfcc977ec"
+  },
+  {
+   "intent": "NEWS_SEARCH",
+   "registration_id": 1052,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9,
+   "reason": "promoted: first Canonical for NEWS_SEARCH at 27 of 30 pairs, beating the foundation (its own score, no adapter) at 24 of 30 (margin 2 pairs, corpus a61ebc347bae)",
+   "wasm_hash": "ce97cbf95445c63bd7fa93a2476de687b537008bf6f965b979cea34d6ec42bc7"
+  },
+  {
+   "intent": "ONCHAIN_METRIC_VERIFY",
+   "registration_id": 1012,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.76,
+   "reason": "promoted: first Canonical for ONCHAIN_METRIC_VERIFY at 19 of 25 pairs, beating the foundation (its own score, no adapter) at 14 of 25 (margin 2 pairs, corpus a358e54ed689)",
+   "wasm_hash": "5f2326292f607f8b7c1ce83ad647e27dbbd0e46188813247e1e7b39e69814e6f"
+  },
+  {
+   "intent": "PRODUCT_AUTHENTICITY",
+   "registration_id": 1049,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.93333334,
+   "reason": "promoted: first Canonical for PRODUCT_AUTHENTICITY at 28 of 30 pairs, beating the foundation (its own score, no adapter) at 21 of 30 (margin 2 pairs, corpus a94517a77dce)",
+   "wasm_hash": "0e4504d72ead88f90b794f2fd5a1a4bbb49c9e89b8e2ffe5641f00cee903917f"
+  },
+  {
+   "intent": "ROUTE_ETA",
+   "registration_id": 1102,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.6551724,
+   "reason": "promoted: first Canonical for ROUTE_ETA at 19 of 29 pairs, beating the foundation (its own score, no adapter) at 14 of 29 (margin 2 pairs, corpus e2bbda4109e1)",
+   "wasm_hash": "98fc23e7b426440567691f29ea3fdfbc24b1ef49026a2f217e4b31c4dc2701c1"
+  },
+  {
+   "intent": "SECURITY_REVIEW",
+   "registration_id": 1059,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.71428573,
+   "reason": "promoted: first Canonical for SECURITY_REVIEW at 20 of 28 pairs, beating the foundation (its own score, no adapter) at 15 of 28 (margin 2 pairs, corpus bdf39002e458)",
+   "wasm_hash": "515bf7eb34315d92d214711706bb76344888727e2767bc9aa782e35f68d00261"
+  },
+  {
+   "intent": "SENSOR_TELEMETRY_VERIFY",
+   "registration_id": 1034,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8666667,
+   "reason": "promoted: first Canonical for SENSOR_TELEMETRY_VERIFY at 26 of 30 pairs, beating the foundation (its own score, no adapter) at 18 of 30 (margin 2 pairs, corpus 5b90bd43e6f9)",
+   "wasm_hash": "307bf66b7dfc1a78497069451b488007ed64ac65a2590bccfb5a0586488c3e50"
+  },
+  {
+   "intent": "SLA_COMPLIANCE",
+   "registration_id": 1011,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8333333,
+   "reason": "promoted: first Canonical for SLA_COMPLIANCE at 20 of 24 pairs, beating the foundation (its own score, no adapter) at 17 of 24 (margin 2 pairs, corpus e4eb6b6cef76)",
+   "wasm_hash": "611e83799c9d40ead7e79ee1df875d9a46bc79ad3039ac72677ad931142ac545"
+  },
+  {
+   "intent": "SMART_CONTRACT_AUDIT",
+   "registration_id": 939,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9310345,
+   "reason": "promoted: first Canonical for SMART_CONTRACT_AUDIT at 27 of 29 pairs, beating the foundation (its own score, no adapter) at 23 of 29 (margin 2 pairs, corpus 6a65ace8b284)",
+   "wasm_hash": "86e339ee56dee3301ee5bbc23c4b38c0c578d337420a86f15583882920e3380f"
+  },
+  {
+   "intent": "SOCIAL_BOT_DETECTION",
+   "registration_id": 1021,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.7916667,
+   "reason": "promoted: won the competition for SOCIAL_BOT_DETECTION at 19 of 24 pairs vs the incumbent (registration 873) at 14 of 24 (margin 2 pairs, corpus ceb5a2998d5b)",
+   "wasm_hash": "b137b9965a703337d96ea68e7ffbe31a5560ebbe64adac585532d18c1e486041"
+  },
+  {
+   "intent": "SSL_VERIFICATION",
+   "registration_id": 145,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1120 cases, 0 mismatches",
+   "wasm_hash": "a3ee866d2b2eec17ca7b2c6f75a58472353b26524dc104894112fcfd1e373563"
+  },
+  {
+   "intent": "STOCK_PRICE",
+   "registration_id": 149,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1120 cases, 0 mismatches",
+   "wasm_hash": "2a3ec5bb7011efad408d401a578f5373a1541cd7e965fe6ae1bf821518776048"
+  },
+  {
+   "intent": "STORM_ALERT",
+   "registration_id": 1010,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8333333,
+   "reason": "promoted: first Canonical for STORM_ALERT at 25 of 30 pairs, beating the foundation (its own score, no adapter) at 18 of 30 (margin 2 pairs, corpus 68f59cb92cff)",
+   "wasm_hash": "30f90e49cf170c1dbcdf4d4307acf83495cca3ef2c2c0cfdb6c4b5e3f90f7b2a"
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY",
+   "registration_id": 943,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.96666664,
+   "reason": "promoted: first Canonical for TASK_EXECUTION_QUALITY at 29 of 30 pairs, beating the foundation (its own score, no adapter) at 25 of 30 (margin 2 pairs, corpus 734d8870739f)",
+   "wasm_hash": "c5b796cb17a6ab40209be49d603fabe9defee3927bcbb52b3f3d8aa0a56bd92c"
+  },
+  {
+   "intent": "TEXT_SUMMARIZATION",
+   "registration_id": 802,
+   "author": "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "promoted: first Canonical for TEXT_SUMMARIZATION at 23 of 23 pairs, beating the foundation (its own score, no adapter) at 21 of 23 (margin 2 pairs, corpus 453df11ee13d)",
+   "wasm_hash": "09af5fb0e388d4687476bbbfd39756e7d96b31bb60e81bc0e42d58e5f636256e"
+  },
+  {
+   "intent": "TOKEN_HOLDER_COUNT",
+   "registration_id": 1088,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "promoted: first Canonical for TOKEN_HOLDER_COUNT at 22 of 22 pairs, beating the foundation (its own score, no adapter) at 20 of 22 (margin 2 pairs, corpus 65e242cb8400)",
+   "wasm_hash": "033e113955c65538980c8ebc0a20ece1c80e15df3e086d46f82123b0592f6fac"
+  },
+  {
+   "intent": "TOKEN_TOTAL_SUPPLY_VERIFY",
+   "registration_id": 1070,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.76666665,
+   "reason": "promoted: first Canonical for TOKEN_TOTAL_SUPPLY_VERIFY at 23 of 30 pairs, beating the foundation (its own score, no adapter) at 21 of 30 (margin 2 pairs, corpus b9ff5dcecf1a)",
+   "wasm_hash": "adc249f8f94ac7493c29a4a1f21b7477d442c6629ea2e3f2bfe3626bf70e24f6"
+  },
+  {
+   "intent": "TVL_LOOKUP",
+   "registration_id": 1014,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.85,
+   "reason": "promoted: first Canonical for TVL_LOOKUP at 17 of 20 pairs, beating the foundation (its own score, no adapter) at 11 of 20 (margin 2 pairs, corpus 306e777f0fd9)",
+   "wasm_hash": "6626e2aec75806cca64520628cf8ba0f9850533cc5b87bcc93504adcf0acf48b"
+  },
+  {
+   "intent": "URL_SAFE",
+   "registration_id": 954,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8695652,
+   "reason": "promoted: won the competition for URL_SAFE at 20 of 23 pairs vs the incumbent (registration 956) at 18 of 23 (margin 2 pairs, corpus ec967c55113e)",
+   "wasm_hash": "52b124821f9f24e44e1b1d80fbf14d25524392065e3bd771be609964752ee984"
+  },
+  {
+   "intent": "URL_SCAN",
+   "registration_id": 1110,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.5925926,
+   "reason": "promoted: first Canonical for URL_SCAN at 16 of 27 pairs, beating the foundation (its own score, no adapter) at 14 of 27 (margin 2 pairs, corpus 5deeefdf6e9e)",
+   "wasm_hash": "e5224126e29fdfd69e1c3a765b45645f605f690c1c1171d4793f9b077b41a429"
+  },
+  {
+   "intent": "VALIDATOR_PERFORMANCE_VERIFY",
+   "registration_id": 1089,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8076923,
+   "reason": "promoted: first Canonical for VALIDATOR_PERFORMANCE_VERIFY at 21 of 26 pairs, beating the foundation (its own score, no adapter) at 17 of 26 (margin 2 pairs, corpus d65bea49f152)",
+   "wasm_hash": "19d353452cabf1ac35480d3a8c390cf1423d954dd307024ab3485d165a3f8d29"
+  },
+  {
+   "intent": "VENDOR_VERIFY",
+   "registration_id": 1112,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 0.56666666,
+   "reason": "promoted: first Canonical for VENDOR_VERIFY at 17 of 30 pairs, beating the foundation (its own score, no adapter) at 15 of 30 (margin 2 pairs, corpus 2642db6d3098)",
+   "wasm_hash": "ac7242b7832e7014fad1faafdb6b83734faab050ccb4b8faaac0a0d985bf467d"
+  },
+  {
+   "intent": "VESSEL_TELEMETRY_VERIFY",
+   "registration_id": 1103,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9375,
+   "reason": "promoted: first Canonical for VESSEL_TELEMETRY_VERIFY at 15 of 16 pairs, beating the foundation (its own score, no adapter) at 11 of 16 (margin 2 pairs, corpus ecaa5e6b64fd)",
+   "wasm_hash": "66c8a99452db9007bd5f46ecd90591613a42110f1224b6401d3273e94f28d4c9"
+  },
+  {
+   "intent": "WALLET_BALANCE_CHECK",
+   "registration_id": 965,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.84,
+   "reason": "promoted: first Canonical for WALLET_BALANCE_CHECK at 21 of 25 pairs, beating the foundation (its own score, no adapter) at 14 of 25 (margin 2 pairs, corpus 490f5632372d)",
+   "wasm_hash": "ad68e8a8f0e42d1362347697bbbcf3730a284706b28320d680f9b485d1e9ea5f"
+  },
+  {
+   "intent": "WASH_TRADING_DETECTION",
+   "registration_id": 981,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.9,
+   "reason": "promoted: first Canonical for WASH_TRADING_DETECTION at 27 of 30 pairs, beating the foundation (its own score, no adapter) at 23 of 30 (margin 2 pairs, corpus a79dddd3b165)",
+   "wasm_hash": "079a82ca326244a568b0d3ba9fb6e2bd28c2dc61d8522dd019efed34b2410ee4"
+  },
+  {
+   "intent": "WEATHER_CHECK",
+   "registration_id": 150,
+   "author": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "stage": "canonical",
+   "eval_score": 1,
+   "reason": "gate comparator, 1120 cases, 0 mismatches",
+   "wasm_hash": "55d85f29edc0636bb4d107e8904243cf6478fb0a6f2da5cdd82b808c442c996b"
+  },
+  {
+   "intent": "WEATHER_FORECAST",
+   "registration_id": 980,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8,
+   "reason": "promoted: first Canonical for WEATHER_FORECAST at 24 of 30 pairs, beating the foundation (its own score, no adapter) at 21 of 30 (margin 2 pairs, corpus 689c1b0a8e79)",
+   "wasm_hash": "33bb4a2ff50f26a6da9069028a305b43cbb0bfe30ca7e7b0aec5e71a674c3926"
+  },
+  {
+   "intent": "WEB_SEARCH",
+   "registration_id": 964,
+   "author": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "stage": "canonical",
+   "eval_score": 0.8333333,
+   "reason": "promoted: first Canonical for WEB_SEARCH at 25 of 30 pairs, beating the foundation (its own score, no adapter) at 21 of 30 (margin 2 pairs, corpus 284bea2a8e5a)",
+   "wasm_hash": "9b5dc1f0410066ec2265b49edb6192d50867ea47cf6b8ec69dd1d87f80aeed80"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "read_at_utc": "2026-12-08T12:11Z",
+ "source": "https://devnode.telegraphprotocol.com/api/wasm",
+ "wallet": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+ "entries_by_stage": {
+  "awaiting_compatible_material": 102,
+  "registered_eligible": 11,
+  "rejected": 172,
+  "canonical": 11,
+  "deactivated": 3,
+  "replaced": 29
+ },
+ "note": "awaiting_compatible_material means the network has not yet run a round for the entry. rejected entries lost or failed an earlier round."
+}

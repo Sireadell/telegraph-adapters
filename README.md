@@ -10,7 +10,7 @@ This repository holds the adapters we submitted as an Evaluator. The files are p
 |---|---|
 | Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
 | Integrity | [How the five champion adapters were built](#how-the-five-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits. [INTEGRITY.md](INTEGRITY.md) checks that nothing we uploaded to the network was used in training |
-| Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py` |
+| Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py`. `manifest.json` lists every seat with its file hash, `SHA256SUMS` covers every document in this repository, and `evidence/` holds dated snapshots of the board |
 | Coverage | [Champion seats](#champion-seats), [MISSIONS.md](MISSIONS.md) (which of the 15 missions name each seat) and [Seats held earlier](#seats-held-earlier) |
 | Documentation | [GUIDE.md](GUIDE.md) (how the adapters are made, and what went wrong), one page per seat in `scorers/`, plus [How the five champion adapters were built](#how-the-five-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 

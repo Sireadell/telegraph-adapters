@@ -1,0 +1,117 @@
+{
+ "read_at_utc": "2026-12-08T12:11Z",
+ "wallet": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+ "node": "https://devnode.telegraphprotocol.com/api/wasm",
+ "seats": [
+  {
+   "seat": 145,
+   "intent": "SSL_VERIFICATION",
+   "kind": "number checker",
+   "file": "SSL_VERIFICATION_CERT_r15.wasm",
+   "keccak256": "0xa3ee866d2b2eec17ca7b2c6f75a58472353b26524dc104894112fcfd1e373563",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/SSL_VERIFICATION_CERT_r15.wasm",
+   "page": "scorers/SSL_VERIFICATION-145/README.md",
+   "record": "scorers/SSL_VERIFICATION-145/node-record.json"
+  },
+  {
+   "seat": 146,
+   "intent": "CRYPTO_PRICE",
+   "kind": "number checker",
+   "file": "CRYPTO_PRICE_USD_r15.wasm",
+   "keccak256": "0x1c30329e83bad549e4155262b44239d6fe01782cf12d5ac6c026c7c0ceeb7da9",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/CRYPTO_PRICE_USD_r15.wasm",
+   "page": "scorers/CRYPTO_PRICE-146/README.md",
+   "record": "scorers/CRYPTO_PRICE-146/node-record.json"
+  },
+  {
+   "seat": 147,
+   "intent": "CURRENCY_EXCHANGE",
+   "kind": "number checker",
+   "file": "CURRENCY_EXCHANGE_CONVERT_r15.wasm",
+   "keccak256": "0xfff551eb4299d108d75c978c4c781867421ed0f4c0721412f216ff0d73e75734",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/CURRENCY_EXCHANGE_CONVERT_r15.wasm",
+   "page": "scorers/CURRENCY_EXCHANGE-147/README.md",
+   "record": "scorers/CURRENCY_EXCHANGE-147/node-record.json"
+  },
+  {
+   "seat": 148,
+   "intent": "FX_NOW",
+   "kind": "number checker",
+   "file": "FX_NOW_CAD_r15.wasm",
+   "keccak256": "0x0f5fb3b1647aa434d3900487c4cc8af1a5153a43a053e6dc4e8ecc869d65eef8",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/FX_NOW_CAD_r15.wasm",
+   "page": "scorers/FX_NOW-148/README.md",
+   "record": "scorers/FX_NOW-148/node-record.json"
+  },
+  {
+   "seat": 149,
+   "intent": "STOCK_PRICE",
+   "kind": "number checker",
+   "file": "STOCK_PRICE_US_EQUITY_r15.wasm",
+   "keccak256": "0x2a3ec5bb7011efad408d401a578f5373a1541cd7e965fe6ae1bf821518776048",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/STOCK_PRICE_US_EQUITY_r15.wasm",
+   "page": "scorers/STOCK_PRICE-149/README.md",
+   "record": "scorers/STOCK_PRICE-149/node-record.json"
+  },
+  {
+   "seat": 150,
+   "intent": "WEATHER_CHECK",
+   "kind": "number checker",
+   "file": "WEATHER_CHECK_TEMPERATURE_r15.wasm",
+   "keccak256": "0x55d85f29edc0636bb4d107e8904243cf6478fb0a6f2da5cdd82b808c442c996b",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/WEATHER_CHECK_TEMPERATURE_r15.wasm",
+   "page": "scorers/WEATHER_CHECK-150/README.md",
+   "record": "scorers/WEATHER_CHECK-150/node-record.json"
+  },
+  {
+   "seat": 1039,
+   "intent": "CONTENT_MODERATION",
+   "kind": "adapter",
+   "file": "CONTENT_MODERATION-cm12.safetensors",
+   "keccak256": "0xbc0ac895a453047e3df9dd4d49f33d82d0f25da761c30756039d84f237cb74f3",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/fae21e8bfa0768eeab98d65bb46a4c2d803d8427/adapters/CONTENT_MODERATION-cm12.safetensors",
+   "page": "scorers/CONTENT_MODERATION-1039/README.md",
+   "record": "scorers/CONTENT_MODERATION-1039/node-record.json"
+  },
+  {
+   "seat": 1100,
+   "intent": "NEWS_HEADLINES",
+   "kind": "adapter",
+   "file": "NEWS_HEADLINES-nh13.safetensors",
+   "keccak256": "0x508ee9b93ef71dcf5f8bec77df77f75c28bde5746d0b3e293767f91cfcc977ec",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/9511d5e8e0dc7b32a52e2b5a2f36749487cfd1cd/adapters/NEWS_HEADLINES-nh13.safetensors",
+   "page": "scorers/NEWS_HEADLINES-1100/README.md",
+   "record": "scorers/NEWS_HEADLINES-1100/node-record.json"
+  },
+  {
+   "seat": 1112,
+   "intent": "VENDOR_VERIFY",
+   "kind": "adapter",
+   "file": "VENDOR_VERIFY-vv13.safetensors",
+   "keccak256": "0xac7242b7832e7014fad1faafdb6b83734faab050ccb4b8faaac0a0d985bf467d",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/422cd6764635c6514c447a7053b149c10792901d/adapters/VENDOR_VERIFY-vv13.safetensors",
+   "page": "scorers/VENDOR_VERIFY-1112/README.md",
+   "record": "scorers/VENDOR_VERIFY-1112/node-record.json"
+  },
+  {
+   "seat": 1114,
+   "intent": "FACT_CHECK",
+   "kind": "adapter",
+   "file": "FACT_CHECK-fc13.safetensors",
+   "keccak256": "0xb095d4a69c17bb26d0db8028bfc5aea5000169c8706241cd5636d377116c3ffe",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/7d94e5c49222ca41c4af0be4e9cf499db2c42e0a/adapters/FACT_CHECK-fc13.safetensors",
+   "page": "scorers/FACT_CHECK-1114/README.md",
+   "record": "scorers/FACT_CHECK-1114/node-record.json"
+  },
+  {
+   "seat": 1206,
+   "intent": "CODE_GENERATION",
+   "kind": "adapter",
+   "file": "CODE_GENERATION-cg28.safetensors",
+   "keccak256": "0xfcd9ce7bac16f6a562488664ae437e23c8475517a5587a4081f6aba3423ae7f7",
+   "registered_url": "https://raw.githubusercontent.com/Sireadell/telegraph-adapters/df729a4c64b3f70681d5e199b218cd82484cdb0d/adapters/CODE_GENERATION-cg28.safetensors",
+   "page": "scorers/CODE_GENERATION-1206/README.md",
+   "record": "scorers/CODE_GENERATION-1206/node-record.json"
+  }
+ ]
+}
