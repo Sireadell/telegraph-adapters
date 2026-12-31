@@ -1,6 +1,6 @@
 # Telegraph adapters
 
-LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter that sits on top of one of the network's foundation models and compares two answers to the same prompt, picking the better one. The five champion adapters below use `minicheck-deberta-v3-large-512-with-ref-v1`. Some older files use `modernbert-base-lora16-v1`.
+LoRA adapter packages for Telegraph Protocol Evaluator intents. Each file is a small `.safetensors` adapter that sits on top of one of the network's foundation models and compares two answers to the same prompt, picking the better one. Most use the `minicheck-deberta-v3-large-512-with-ref-v1` foundation model, and some older files use `modernbert-base-lora16-v1`.
 
 This repository holds the adapters we submitted as an Evaluator. The files are public so anyone can download one, check its hash against the registry, and run it.
 
@@ -9,58 +9,73 @@ This repository holds the adapters we submitted as an Evaluator. The files are p
 | Judging point | Where it is shown |
 |---|---|
 | Validity and beating the baseline | [Champion seats](#champion-seats) (network's own test, adapter next to base model) and [Run the comparison yourself](#run-the-comparison-yourself) (100 set-aside pairs per intent) |
-| Integrity | [How the five champion adapters were built](#how-the-five-champion-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits. [INTEGRITY.md](INTEGRITY.md) checks our training questions against the 554 uploaded rows we hold copies of, and says plainly that the other 9,331 uploaded rows are unchecked |
+| Integrity | [How five earlier adapters were built](#how-five-earlier-adapters-were-built): set-aside pairs and the wording-only cheating check. Each [scorer page](#champion-seats) also gives the training kit's data check, including the three that failed it, and its limits. [INTEGRITY.md](INTEGRITY.md) checks our training questions against the 554 uploaded rows we hold copies of, and says plainly that the other 9,331 uploaded rows are unchecked |
 | Reproducibility | [Check a win yourself](#check-a-win-yourself): `verify.py` (no key, no installs) and `compare.py`. `manifest.json` lists every seat with its file hash, `SHA256SUMS` covers every document in this repository, and `evidence/` holds dated snapshots of the board |
-| Coverage | [Champion seats](#champion-seats), [MISSIONS.md](MISSIONS.md) (which of the 15 missions name each seat), [eval-material](eval-material/README.md) (9,885 rows uploaded under our wallet, 76 intents, with `verify_eval.py`) and [Seats held earlier](#seats-held-earlier) |
-| Documentation | [GUIDE.md](GUIDE.md) (how the adapters are made, and what went wrong), [HISTORY.md](HISTORY.md) (what happened, by date), one page per seat in `scorers/`, plus [How the five champion adapters were built](#how-the-five-champion-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
+| Coverage | [Champion seats](#champion-seats), [MISSIONS.md](MISSIONS.md) (which of the 15 missions name each seat), [eval-material](eval-material/README.md) (9,885 rows uploaded under our wallet as of 8 December, 76 intents, with `verify_eval.py`) and [Seats held earlier](#seats-held-earlier) |
+| Documentation | [GUIDE.md](GUIDE.md) (how the adapters are made, and what went wrong), [HISTORY.md](HISTORY.md) (what happened, by date), one page per seat in `scorers/`, plus [How five earlier adapters were built](#how-five-earlier-adapters-were-built) and [How the adapters were trained and tested](#how-the-adapters-were-trained-and-tested) |
 
 ## Champion seats
 
-Eleven seats on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm) as of 8 December 2026. Five are adapters from this repository. The other six are number checkers; their pages are in `scorers/` too. The figures are from the network's own test, next to the base model with no adapter. Each intent links to its own page: what it judges, every result, how it was built, how to check it and its limits.
+As of 31 December 2026 our wallet holds 35 champion titles on the [public evaluator board](https://devnode.telegraphprotocol.com/api/wasm). They run on 21 different trained models and 6 number checkers. One general model covers 9 of the titles. The board is live, so a title can change hands after this was written.
 
-| Intent | Seat | File | Adapter | Base model |
-|---|---|---|---|---|
-| [CONTENT_MODERATION](scorers/CONTENT_MODERATION-1039) | 1039 | `CONTENT_MODERATION-cm12` | 24 of 27 | 22 of 27 |
-| [NEWS_HEADLINES](scorers/NEWS_HEADLINES-1100) | 1100 | `NEWS_HEADLINES-nh13` | 21 of 25 | 15 of 25 |
-| [VENDOR_VERIFY](scorers/VENDOR_VERIFY-1112) | 1112 | `VENDOR_VERIFY-vv13` | 17 of 30 | 15 of 30 |
-| [FACT_CHECK](scorers/FACT_CHECK-1114) | 1114 | `FACT_CHECK-fc13` | 26 of 30 | 23 of 30 |
-| [CODE_GENERATION](scorers/CODE_GENERATION-1206) | 1206 | `CODE_GENERATION-cg28` | 15 of 22 | 12 of 22 |
+The model ID is the first 8 characters of the SHA-256 of a file's weights, leaving out the header. Two files with the same ID are the same model, whatever their names say.
 
-The other six are number checkers that live in [tg-scorer](https://github.com/Sireadell/tg-scorer), each with its own page: [SSL_VERIFICATION](scorers/SSL_VERIFICATION-145) (145), [CRYPTO_PRICE](scorers/CRYPTO_PRICE-146) (146), [CURRENCY_EXCHANGE](scorers/CURRENCY_EXCHANGE-147) (147), [FX_NOW](scorers/FX_NOW-148) (148), [STOCK_PRICE](scorers/STOCK_PRICE-149) (149) and [WEATHER_CHECK](scorers/WEATHER_CHECK-150) (150). Each shows a score of 1.0 on the board. That score means it follows the network's scoring rule exactly: each page shows near-miss answers going through the real file, and only the right number gets full credit.
+| Title | Seat | File | Model ID |
+|---|---|---|---|
+| DATACENTER_TELEMETRY_VERIFY | 2561 | [DATACENTER_TELEMETRY_VERIFY-cz06.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/170d236ed8ea9f65991ad12ae9405cf3e0870899/adapters/DATACENTER_TELEMETRY_VERIFY-cz06.safetensors) | `60c9086f` (general model) |
+| FLIGHT_AVAILABILITY | 1965 | [FLIGHT_AVAILABILITY-flt48.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/ab602ff5bb048a64a7ffe2c056030e196e9a7ed1/adapters/FLIGHT_AVAILABILITY-flt48.safetensors) | `60c9086f` (general model) |
+| IMAGE_VERIFICATION | 2842 | [IMAGE_VERIFICATION-imz1.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/7f39b69dd1b5314090199be53fe3a63cb7ebfe13/adapters/IMAGE_VERIFICATION-imz1.safetensors) | `60c9086f` (general model) |
+| KYC_BIOMETRIC_LIVENESS | 1961 | [KYC_BIOMETRIC_LIVENESS-kyc48.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/72666489d5d594de387704544c88f47952652f57/adapters/KYC_BIOMETRIC_LIVENESS-kyc48.safetensors) | `60c9086f` (general model) |
+| RESEARCH_SYNTHESIS | 2253 | [RESEARCH_SYNTHESIS-cy31.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/c135ee685c8e5738b649958038fe6b31a4b33a89/adapters/RESEARCH_SYNTHESIS-cy31.safetensors) | `60c9086f` (general model) |
+| SENSOR_TELEMETRY_VERIFY | 2638 | [SENSOR_TELEMETRY_VERIFY-stz1.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/17f4f978f4ca66da733fad34ac3b9f49fd934c36/adapters/SENSOR_TELEMETRY_VERIFY-stz1.safetensors) | `60c9086f` (general model) |
+| SMART_CONTRACT_AUDIT | 2482 | [SMART_CONTRACT_AUDIT-cz01.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/46a34a3fcf47ab2fa3acfa5ac519ab084fe3de48/adapters/SMART_CONTRACT_AUDIT-cz01.safetensors) | `60c9086f` (general model) |
+| TEXT_GENERATION | 2196 | [TEXT_GENERATION-cx02.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/96315c98cf053c9d6390b140ab36e776762a8863/adapters/TEXT_GENERATION-cx02.safetensors) | `60c9086f` (general model) |
+| WAREHOUSE_INVENTORY | 2226 | [WAREHOUSE_INVENTORY-cy13.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/d7344fbe58d0ec099db666b70842ae9a4c4dc151/adapters/WAREHOUSE_INVENTORY-cy13.safetensors) | `60c9086f` (general model) |
+| AIR_QUALITY_INDEX | 1133 | [AIR_QUALITY_INDEX-aq17.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/5d499f103cc0864083a5b20d288f790484365b9e/adapters/AIR_QUALITY_INDEX-aq17.safetensors) | `51717499` |
+| API_HEALTH_CHECK | 2145 | [API_HEALTH_CHECK-rg95q.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/427556759a3a9c20eacd31487f98464d05075b49/adapters/API_HEALTH_CHECK-rg95q.safetensors) | `8d96c3cf` |
+| CODE_GENERATION | 2864 | [CODE_GENERATION-nb011.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/70481b527d87e1204f776d7cf697edcb62fe9b89/adapters/CODE_GENERATION-nb011.safetensors) | `93f77887` |
+| CONTENT_MODERATION | 1738 | [CONTENT_MODERATION-rg76.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/b6853aa97794485cb3ef23cd9b0e4ebe6b717e35/adapters/CONTENT_MODERATION-rg76.safetensors) | `a7bc2250` |
+| CVE_LOOKUP | 1424 | [CVE_LOOKUP-cv15rqhk.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/e114453a149291ce4b9c208c7135ea7eaeb16b00/adapters/CVE_LOOKUP-cv15rqhk.safetensors) | `979489fe` |
+| FACT_CHECK | 1996 | [FACT_CHECK-fc14.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/b114b239cc266a32b11c16080f24f33462b4523d/adapters/FACT_CHECK-fc14.safetensors) | `a1b965ad` |
+| FRAUD_RISK | 2091 | [FRAUD_RISK-fr37q.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/383194fa62d4c33737f22ed7bd3fd6a4ae2a2b8e/adapters/FRAUD_RISK-fr37q.safetensors) | `bd817732` |
+| GRAMMAR_SPELL_CHECK | 1134 | [GRAMMAR_SPELL_CHECK-g14.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/2825387a174648ce50c5174667c6d001b358b509/adapters/GRAMMAR_SPELL_CHECK-g14.safetensors) | `e3b07d14` |
+| IP_GEOLOCATION | 2150 | [IP_GEOLOCATION-rg44y.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/dbbe098b7c872259a9eda4e5ead0b345cf2b3fbf/adapters/IP_GEOLOCATION-rg44y.safetensors) | `b599bcb7` |
+| KEYWORD_EXTRACTION | 1854 | [KEYWORD_EXTRACTION-rg05n.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/925d7b449478b6c2c64104ca8eac9be7d0b5ea75/adapters/KEYWORD_EXTRACTION-rg05n.safetensors) | `170097d1` |
+| LANGUAGE_TRANSLATION | 1636 | [LANGUAGE_TRANSLATION-rg06.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/d2b51b739a5242d2b1a062205b2abf832f174a05/adapters/LANGUAGE_TRANSLATION-rg06.safetensors) | `d03e01ff` |
+| LIVE_SHELF_PRICE | 2186 | [LIVE_SHELF_PRICE-rg47py.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/014f8d16be738565cff5d746741c010e56a371df/adapters/LIVE_SHELF_PRICE-rg47py.safetensors) | `d9510aed` |
+| LOAN_INTEREST_RATE_QUOTE | 2115 | [LOAN_INTEREST_RATE_QUOTE-rg18nq.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/ce93357359be14813ac38b0ce82733c87cf95577/adapters/LOAN_INTEREST_RATE_QUOTE-rg18nq.safetensors) | `1a767cbe` |
+| MALWARE_DETECTION | 2937 | [MALWARE_DETECTION-rgm1.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/f225bd3224b8452d1235610afd424e4ff8cd9be1/adapters/MALWARE_DETECTION-rgm1.safetensors) | `851db199` |
+| SHIPMENT_DELAY_RISK | 1641 | [SHIPMENT_DELAY_RISK-rg11.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/d2b51b739a5242d2b1a062205b2abf832f174a05/adapters/SHIPMENT_DELAY_RISK-rg11.safetensors) | `5d71a9ba` |
+| SOCIAL_BOT_DETECTION | 2861 | [SOCIAL_BOT_DETECTION-nb009.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/7df5ca749354852b2f71092f55611b4d0d38d97b/adapters/SOCIAL_BOT_DETECTION-nb009.safetensors) | `ed5e7be3` |
+| TASK_EXECUTION_QUALITY | 1851 | [TASK_EXECUTION_QUALITY-rg58n.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/925d7b449478b6c2c64104ca8eac9be7d0b5ea75/adapters/TASK_EXECUTION_QUALITY-rg58n.safetensors) | `2bf9e7be` |
+| TEXT_CLASSIFICATION | 2164 | [TEXT_CLASSIFICATION-rg71y.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/7b1f344ff33d85c373a0842f835f072afbb87e5f/adapters/TEXT_CLASSIFICATION-rg71y.safetensors) | `16deb379` |
+| URL_SAFE | 1790 | [URL_SAFE-rg85.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/8fae1a10e14640406d7b973819e7cad3fc879d7d/adapters/URL_SAFE-rg85.safetensors) | `c01c50ee` |
+| WEATHER_FORECAST | 2654 | [WEATHER_FORECAST-wfz1.safetensors](https://raw.githubusercontent.com/Sireadell/telegraph-adapters/0c2be9f2753ce4345f450e1b36186afc5e13b3fe/adapters/WEATHER_FORECAST-wfz1.safetensors) | `d5de5a34` |
+| CRYPTO_PRICE | 146 | [CRYPTO_PRICE_USD_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/CRYPTO_PRICE_USD_r15.wasm) | number checker (its own file) |
+| CURRENCY_EXCHANGE | 147 | [CURRENCY_EXCHANGE_CONVERT_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/CURRENCY_EXCHANGE_CONVERT_r15.wasm) | number checker (its own file) |
+| FX_NOW | 148 | [FX_NOW_CAD_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/FX_NOW_CAD_r15.wasm) | number checker (its own file) |
+| SSL_VERIFICATION | 145 | [SSL_VERIFICATION_CERT_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/SSL_VERIFICATION_CERT_r15.wasm) | number checker (its own file) |
+| STOCK_PRICE | 149 | [STOCK_PRICE_US_EQUITY_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/STOCK_PRICE_US_EQUITY_r15.wasm) | number checker (its own file) |
+| WEATHER_CHECK | 150 | [WEATHER_CHECK_TEMPERATURE_r15.wasm](https://raw.githubusercontent.com/Sireadell/tg-scorer/2129a8c5e3a279da3bbc4ddcbc3a2cb54483beb2/modules/WEATHER_CHECK_TEMPERATURE_r15.wasm) | number checker (its own file) |
 
 ## Check a win yourself
 
-Each of these scorers gets one question and two answers and picks the better answer. To see the network's own result for the five adapter seats, paste this into Windows PowerShell. You don't need a key or an account.
+This lists every title our wallet holds right now, with the network's own result for each. Paste it into Windows PowerShell. You don't need a key or an account.
 
 ```powershell
 $b = Invoke-RestMethod https://devnode.telegraphprotocol.com/api/wasm
-foreach ($n in 'CONTENT_MODERATION','NEWS_HEADLINES','VENDOR_VERIFY','FACT_CHECK','CODE_GENERATION') { $c = $b.intents.$n.entries | Where-Object is_champion | Select-Object -First 1; "$($c.registration_id) $n $($c.eval.reason)" }
+$b.intents.PSObject.Properties | Where-Object { $_.Value.champion.author_address -like '0xb3fb14*' } | ForEach-Object { "$($_.Name) $($_.Value.champion.registration_id) $($_.Value.champion.eval.reason)" }
 ```
 
-On 8 December 2026 it printed seats 1039, 1100, 1112, 1114 and 1206, each line giving the adapter's score and the base model's score on the same pairs. The board is live, so a seat can change hands later.
-
-Or, with Python 3 and nothing else installed:
+To download one title's file and get its model ID (Python 3, nothing else):
 
 ```powershell
-python verify.py              # rereads every seat in scorers/ from the network
-python verify.py --download   # also downloads each registered file and checks its keccak256
+$b = Invoke-RestMethod https://devnode.telegraphprotocol.com/api/wasm
+Invoke-WebRequest $b.intents.MALWARE_DETECTION.champion.wasm_url -OutFile model.safetensors
+python -c "import hashlib;b=open('model.safetensors','rb').read();print(hashlib.sha256(b[8+int.from_bytes(b[:8],'little'):]).hexdigest()[:8])"
 ```
 
-Every line should start with `ok`.
-
-## Check a win in 2 minutes
-
-You need Python 3 and nothing else. In Windows PowerShell, this checks seat 1112 (vendor verify) against the network and confirms the registered file is the one in this repository. Change the seat folder name to check another.
-
-```powershell
-mkdir check; cd check
-mkdir scorers\VENDOR_VERIFY-1112
-iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/verify.py -OutFile verify.py
-iwr https://raw.githubusercontent.com/Sireadell/telegraph-adapters/main/scorers/VENDOR_VERIFY-1112/node-record.json -OutFile scorers\VENDOR_VERIFY-1112\node-record.json
-python verify.py --download
-```
-
-Every line should start with `ok`. If one says `changed`, the seat has changed hands since this page was written, and the line shows what the network says now.
+The pages in `scorers/` describe seats as they stood on 8 December 2026. `python verify.py` rereads them from the network, and it prints `changed` for a seat that has moved since then.
 
 ## Run the comparison yourself
 
@@ -73,9 +88,9 @@ The network's test uses 25 to 30 pairs, which is a small sample. So we ran a big
 | VENDOR_VERIFY | 45 of 100 | 70 of 100 |
 | FACT_CHECK | 57 of 100 | 58 of 100 |
 
-Fact check barely moved on our pairs. On the network's test it won 26 of 30 against 23 of 30, but a 3-pair lead on 30 pairs could be luck. Our pairs are also harder: the base model alone gets 57% of them right, against 77% of the network's. They come from LIAR2, MultiFC, FEVER and VitaminC, where both answers often sound believable. Our honest reading is that this adapter helps a little on easy fact-check questions and hardly at all on hard ones.
+Fact check barely moved on our pairs. On the network's test it won 26 of 30 against 23 of 30, but a 3-pair lead on 30 pairs could be luck. Our pairs are also harder: the base model alone gets 57% of them right, against 77% of the network's. Both answers often sound believable. Our honest reading is that this adapter helps a little on easy fact-check questions and hardly at all on hard ones.
 
-We have not yet run this 100-pair comparison for code generation, the newest seat. The 100 vendor verify pairs (`pairs/VENDOR_VERIFY.jsonl`, GLEIF, CC0), the 100 news headlines pairs and the 100 fact check pairs are in `pairs/`. The news and fact check sets come from datasets whose sharing terms are mixed, so [pairs/NOTICE.md](pairs/NOTICE.md) lists each source and its terms. We have not published the 100 content moderation pairs: part of that set comes from tweets, and the set contains offensive language. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
+We have not yet run this 100-pair comparison for code generation, the newest seat. The 100 vendor verify pairs (`pairs/VENDOR_VERIFY.jsonl`), the 100 news headlines pairs and the 100 fact check pairs are in `pairs/`. [pairs/NOTICE.md](pairs/NOTICE.md) gives the sources and sharing terms of the published pairs. We have not published the 100 content moderation pairs: that set contains offensive language. You can still run the script on your own pairs in the same format: one JSON object per line with `prompt`, `chosen` and `rejected`.
 
 To rerun vendor verify, with Python installed:
 
@@ -88,23 +103,23 @@ The news headlines and fact check sets run the same way: `python compare.py NEWS
 
 It downloads the base model from Telegraph's own release (about 1.7 GB) and the adapter from this repository, needs about 8 GB of memory and no key, and took about 5 minutes per intent on the small rented machine we used. The last line should read `RESULT VENDOR_VERIFY: base alone 45/100, with adapter 70/100`.
 
-## How the five champion adapters were built
+## How five earlier adapters were built
 
 Each one learned from 3,000 pairs (3,500 for code generation), a right answer next to a wrong one, built from public data. 300 more were set aside before training. No source record appears in both piles, though some news headline questions are worded the same in both.
 
-| Adapter | Public data used | Guessing from wording alone, on the set-aside pairs |
-|---|---|---|
-| NEWS_HEADLINES | News Category (HuffPost) and AG News | 51 to 53% |
-| FACT_CHECK | LIAR2, MultiFC, FEVER and VitaminC | 48 to 49% |
-| VENDOR_VERIFY | GLEIF company registry records (CC0) | 59% |
-| CONTENT_MODERATION | Civil Comments (Jigsaw), TweetEval and Davidson hate speech | 53.6% (training kit's check) |
-| CODE_GENERATION | Programming tasks in the style of MBPP and HumanEval, plus JavaScript and SQL tasks | 55.0% (training kit's check) |
+| Adapter | Guessing from wording alone, on the set-aside pairs |
+|---|---|
+| NEWS_HEADLINES | 51 to 53% |
+| FACT_CHECK | 48 to 49% |
+| VENDOR_VERIFY | 59% |
+| CONTENT_MODERATION | 53.6% (training kit's check) |
+| CODE_GENERATION | 55.0% (training kit's check) |
 
 The last column is a cheating check. A simple program that only counts words in the answer tries to spot the right one. A result near 50% is a coin toss, which means the wording of an answer alone gives little away. Vendor verify sits a little above that.
 
 ## Seats held earlier
 
-These adapters also won their seat on the network's test and no longer hold it. The board keeps the record of each win.
+Wins recorded up to 8 December 2026. Those seats have since been replaced, though we hold some of the same titles again today. The board keeps the record of each win.
 
 | Intent | Seat | Result when it won |
 |---|---|---|
@@ -119,12 +134,17 @@ These adapters also won their seat on the network's test and no longer hold it. 
 | LANGUAGE_TRANSLATION | 405 | 77.78% of 27 pairs, ahead of the previous holder at 70.37% |
 | STORM_ALERT | 607 | 76.67% of 30 pairs, ahead of the previous holder at 63.33% |
 | GRAMMAR_SPELL_CHECK | 787 | 75% of 16 pairs |
+| CONTENT_MODERATION | 1039 | 24 of 27 pairs, base model 22 of 27 |
+| NEWS_HEADLINES | 1100 | 21 of 25 pairs, base model 15 of 25 |
+| VENDOR_VERIFY | 1112 | 17 of 30 pairs, base model 15 of 30 |
+| FACT_CHECK | 1114 | 26 of 30 pairs, base model 23 of 30 |
+| CODE_GENERATION | 1206 | 15 of 22 pairs, base model 12 of 22 |
 
 ## What is here
 
 | Item | Detail |
 |---|---|
-| `adapters/` | 262 adapter files across 92 intents |
+| `adapters/` | 1,056 adapter files across 131 intents |
 | File name | `<INTENT>-<first 8 hex characters of the file hash>.safetensors`, or a short build name such as `VENDOR_VERIFY-vv13` |
 | Intents covered | The intent is the first part of each file name |
 
@@ -147,7 +167,7 @@ The first 8 hex characters after `0x` must match the number in the file name. Co
 
 Every adapter is trained on preference pairs: one prompt, one better answer, one worse answer. The two answers differ in one detail, so the adapter has to notice the detail instead of the style.
 
-For CODE_REVIEW the pairs were built from public lint-rule documentation for Rust, Python and JavaScript, plus bug pairs made by changing one operator in a short function. The worse answer is one of:
+For CODE_REVIEW the worse answer is one of:
 
 - a review of the wrong finding for that code
 - the right finding but the wrong category
@@ -157,7 +177,7 @@ For CODE_REVIEW the pairs were built from public lint-rule documentation for Rus
 
 The same prompts are written in several shapes (JSON, a list of findings, plain text, markdown, YAML-like text) and with the code laid out normally or squashed onto one line, so the adapter cannot lean on formatting.
 
-Held-out results for the current CODE_REVIEW file (`CODE_REVIEW-660d6f29`), on pairs built only from material the adapter never trained on:
+Held-out results for an earlier CODE_REVIEW file (`CODE_REVIEW-660d6f29`), on pairs built only from material the adapter never trained on:
 
 | Test set | Pairs | Correct |
 |---|---|---|

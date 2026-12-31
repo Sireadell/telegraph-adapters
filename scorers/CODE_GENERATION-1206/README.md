@@ -33,7 +33,7 @@ The set-aside pairs were split off before training and not used to train the ada
 
 ## How it was built
 
-Pairs built from programming tasks in the style of MBPP and HumanEval, plus JavaScript and SQL tasks: 3,500 for training, 250 to watch training, 300 set aside. LoRA on the node's foundation model, rank 16, alpha 32, on the attention query and value layers. Up to 3 passes over the data with early stopping, learning rate 0.0001, batch 4 with 4 steps of gradient accumulation, up to 512 tokens, seed 2800.
+Pairs built from public data: 3,500 for training, 250 to watch training, 300 set aside. A LoRA adapter on the node's foundation model.
 
 Set-aside questions that also appear in training: 0 of 300.
 
